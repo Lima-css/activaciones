@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./assets/img/icon.svg" type="image/svg+xml">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/table-styles.css">
+    <link rel="stylesheet" href="./assets/css/modals.css">
+    <link rel="stylesheet" href="./assets/css/dark-theme.css">
+
+    <title>Lista de Tareas - Mesa de Seguimiento Fija</title>
+
+    <style>
+        /* Layout propio de la página de Lista de Tareas.
+           Reutiliza las clases internas del panel (todo-header, todo-content,
+           todo-footer, task-list, etc.) pero SIN la clase .todo-dialog,
+           para que no herede el posicionamiento del panel flotante.
+
+           Pensado tipo "Bloc de notas": tipografía monoespaciada que se
+           reescala con el ancho de la ventana y un panel que puede
+           encogerse hasta un ancho muy pequeño sin romperse. */
+
+        html,
+        body {
+            overflow: auto;
+            height: auto;
+            min-height: 100%;
+            background-color: var(--background-color-2, #15181a);
+        }
+
+        /* Todo el texto del panel usa una fuente monoespaciada,
+           igual que el Bloc de notas, y su tamaño se adapta al ancho
+           disponible (mismo espíritu que "achicar letras" en Notepad). */
+        .todo-page-panel,
+        .todo-page-panel input,
+        .todo-page-panel textarea,
+        .todo-page-panel .task-text,
+        .todo-page-panel .task-title,
+        .todo-page-panel .task-description {
+            font-family: Consolas, 'Courier New', ui-monospace, monospace;
+        }
+
+        .tareas-topbar {
+            width: 100%;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+            flex-wrap: wrap;
+            gap: 8px;
+            row-gap: 4px;
+        }
+
+        .tareas-topbar a.volver {
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            font-size: clamp(0.7rem, 2.6vw, 0.95rem);
+            white-space: nowrap;
+        }
+
+        .tareas-topbar a.volver:hover {
+            color: var(--color-primary);
+        }
+
+        .tareas-topbar .titulo-topbar {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: clamp(0.75rem, 2.8vw, 1.1rem);
+            white-space: nowrap;
+        }
+
+        /* Este spacer solo tiene sentido con ancho de sobra;
+           en pantallas angostas se quita para no forzar overflow. */
+        .tareas-topbar .spacer {
+            width: 130px;
+        }
+
+        @media (max-width: 480px) {
+            .tareas-topbar .spacer {
+                display: none;
+            }
+        }
+
+        .todo-page-wrap {
+            display: flex;
+            justify-content: center;
+            padding: clamp(6px, 3vw, 32px) clamp(4px, 2vw, 16px) 40px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .todo-page-panel {
+            width: 100%;
+            max-width: 700px;
+            min-width: 0;
+            /* clave: permite que el panel se comprima libremente */
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 70vh;
+            font-size: clamp(0.72rem, 2vw + 0.3rem, 1rem);
+        }
+
+        .todo-page-panel .todo-header {
+            border-radius: 12px 12px 0 0;
+            position: static;
+            padding: clamp(0.5rem, 2vw, 1rem);
+        }
+
+        .todo-page-panel .todo-header h3 {
+            font-size: clamp(0.85rem, 2.4vw, 1.25rem);
+        }
+
+        .todo-page-panel .todo-content {
+            padding: clamp(8px, 2.5vw, 20px);
+        }
+
+        .todo-page-panel .todo-footer {
+            border-radius: 0 0 12px 12px;
+            padding: clamp(8px, 2.5vw, 16px);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .todo-page-panel .download-btn,
+        .todo-page-panel .filter-btn,
+        .todo-page-panel #date-input,
+        .todo-page-panel .clear-all-btn {
+            font-size: clamp(0.65rem, 1.8vw, 0.875rem);
+            padding-left: clamp(0.5rem, 2vw, 1rem);
+            padding-right: clamp(0.5rem, 2vw, 1rem);
+        }
+
+        .todo-page-panel #date-input {
+            width: clamp(96px, 20vw, 140px);
+        }
+
+        .todo-page-panel .task-title,
+        .todo-page-panel .task-description {
+            font-size: clamp(0.68rem, 1.8vw, 0.9rem);
+        }
+
+        .todo-page-panel .task-text {
+            font-size: clamp(0.75rem, 2vw, 1rem);
+        }
+
+        /* Cuando el panel se encoge mucho, los botones de "Descargar
+           plantillas" y el selector de fecha pasan a una segunda fila
+           en vez de desbordar o solaparse, tal como haría un editor
+           de texto redimensionable. */
+        .todo-page-panel .todo-header>div {
+            flex-wrap: wrap;
+            row-gap: 6px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="tareas-topbar">
+        <a href="index.html" class="volver">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Volver al inicio
+        </a>
+        <span class="titulo-topbar">Lista de Tareas</span>
+        <span class="spacer"></span>
+    </div>
+
+    <main class="todo-page-wrap">
+        <div id="todo-dialog" class="todo-page-panel">
+            <div class="todo-header">
+                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <h3>Lista de Tareas</h3>
+                </div>
+
+                <div
+                    style="display: flex; justify-content:end; align-items: center; gap: 10px; width: 100%;margin-top: 4px;">
+                    <button id="download-tasks-btn" class="download-btn">
+                        <span class="material-symbols-outlined">download</span>
+                        Descargar plantillas</button>
+                    <div id="date-filter-container" class="date-filter-container">
+                        <input type="date" id="date-input">
+                    </div>
+                </div>
+            </div>
+
+            <div class="todo-content">
+                <div class="todo-input-container">
+                    <input type="text" id="new-task-input" placeholder="Añadir nueva tarea..." autocomplete="off"
+                        autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false"
+                        data-gramm_editor="false" data-enable-grammarly="false">
+                    <!-- El botón de añadir tarea está implícito en la pulsación de Enter -->
+                </div>
+                <ul id="task-list" class="task-list"></ul>
+
+            </div>
+            <div class="todo-footer">
+                <div class="task-filters">
+                    <button class="filter-btn active" id="filter-all">Todas</button>
+                    <button class="filter-btn" id="filter-pending">Pendientes</button>
+                    <button class="filter-btn" id="filter-completed">Regularizadas</button>
+                </div>
+                <button id="clear-all-tasks-btn" class="clear-all-btn">Limpiar todo</button>
+            </div>
+        </div>
+    </main>
+
+    <dialog id="toast" class="dialog-toast">Plantilla copiada</dialog>
+
+    <!-- ESTE ES EL ÚNICO SCRIPT QUE DEBE TENER type="module" -->
+    <script type="module" src="./assets/js/app.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="./assets/js/datetime.js"></script>
+
+</body>
+
+</html>

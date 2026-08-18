@@ -1,0 +1,308 @@
+/* =========================================================
+   MODO OSCURO GLOBAL
+   Aplica a index.html y lista-tareas.html.
+   Se carga DESPUÉS de style.css / table-styles.css / modals.css
+   por eso usa !important en los puntos donde había selectores
+   con más especificidad (ids) en los archivos originales.
+   ========================================================= */
+
+:root {
+    --dark-bg: #15181a;
+    --dark-bg-2: #1c2023;
+    --dark-surface: #22262a;
+    --dark-surface-2: #2a2f34;
+    --dark-surface-3: #33383e;
+    --dark-border: #3a3f45;
+    --dark-text: #e6e8ea;
+    --dark-text-muted: #9aa1a8;
+
+    --color-primary: #3b82f6;
+    --color-text: var(--dark-text);
+    --color-text-h2: #7fb0ff;
+    --background-color-2: var(--dark-bg);
+    --color-red: #ff6b5c;
+}
+
+html,
+body {
+    background-color: var(--dark-bg) !important;
+    color: var(--dark-text) !important;
+}
+
+/* ---------- Header / topbar ---------- */
+header {
+    background-color: rgba(20, 22, 25, 0.7) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.header__link {
+    color: var(--dark-text) !important;
+}
+
+.user-credentials,
+.user-view {
+    background-color: var(--dark-surface-2) !important;
+}
+
+.log-in-button {
+    background-color: var(--color-primary) !important;
+}
+
+/* ---------- Nav lateral (index) ---------- */
+.nav {
+    background-color: #7a1f18 !important;
+}
+
+.sticky-header-space {
+    background-color: var(--dark-bg-2) !important;
+}
+
+.nav__link {
+    color: #f1f1f1 !important;
+}
+
+main aside {
+    background-color: var(--dark-bg) !important;
+    color: var(--dark-text) !important;
+}
+
+.datos label {
+    color: var(--dark-text) !important;
+}
+
+.datos input {
+    background-color: var(--dark-surface) !important;
+    color: var(--dark-text) !important;
+    border: 1px solid var(--dark-border) !important;
+}
+
+/* ---------- Contenedores / tarjetas de plantillas ---------- */
+.container {
+    border-bottom: 1px solid var(--dark-border) !important;
+}
+
+.plantilla,
+[id] .plantilla {
+    background-color: var(--dark-surface) !important;
+    color: var(--dark-text) !important;
+}
+
+.plantilla p {
+    color: var(--dark-text) !important;
+}
+
+.plantilla button {
+    background-color: var(--dark-surface-2) !important;
+    color: var(--dark-text) !important;
+}
+
+.plantilla button:hover {
+    background-color: var(--dark-surface-3) !important;
+}
+
+.plantilla-dinamica .plantilla {
+    background-color: var(--dark-surface) !important;
+}
+
+.plantilla-dinamica .controles {
+    background: var(--dark-surface-2) !important;
+    border: 1px solid var(--dark-border) !important;
+}
+
+.plantilla-dinamica .helper-text {
+    color: var(--dark-text-muted) !important;
+}
+
+.plantilla-dinamica .controles label {
+    color: var(--dark-text) !important;
+}
+
+.plantilla-dinamica .controles select {
+    background: var(--dark-surface-3) !important;
+    color: var(--dark-text) !important;
+    border: 1px solid var(--dark-border) !important;
+}
+
+#descarte-cod-aut .container__grid__item {
+    background-color: var(--dark-surface) !important;
+}
+
+#historial-codigos {
+    background-color: var(--dark-surface) !important;
+    color: var(--dark-text) !important;
+}
+
+.mac-resultado {
+    background-color: var(--dark-surface) !important;
+    color: var(--dark-text) !important;
+}
+
+#mac-converter input {
+    background-color: var(--dark-surface-2) !important;
+    color: var(--dark-text) !important;
+    border: 1px solid var(--dark-border) !important;
+}
+
+.copiar-contenedor .add-task,
+.copiar-contenedor .add-task:hover,
+.copy-icon:hover {
+    background-color: var(--dark-surface-3) !important;
+}
+
+.add-task input {
+    background-color: var(--dark-surface-2) !important;
+    color: var(--dark-text) !important;
+    border: 1px solid var(--dark-border) !important;
+}
+
+.copiado {
+    background-color: var(--dark-surface-3) !important;
+    color: var(--dark-text) !important;
+}
+
+/* ---------- Tablas ---------- */
+table {
+    background-color: var(--dark-surface) !important;
+}
+
+th,
+td {
+    border: 1px solid var(--dark-border) !important;
+    color: var(--dark-text) !important;
+}
+
+tbody tr:hover {
+    background-color: var(--dark-surface-2) !important;
+}
+
+.table-responsive th:first-child,
+.table-responsive td:first-child {
+    background-color: var(--dark-surface) !important;
+}
+
+.table-responsive tbody tr:hover td:first-child {
+    background-color: var(--dark-surface-2) !important;
+}
+
+.tabla-container.has-scroll:not(.scroll-end)::after {
+    background: linear-gradient(to left, rgba(21, 24, 26, 0.95), transparent) !important;
+}
+
+.tabla-container.has-scroll:not(.scroll-start)::before {
+    background: linear-gradient(to right, rgba(21, 24, 26, 0.95), transparent) !important;
+}
+
+/* ---------- Toast ---------- */
+.dialog-toast {
+    background-color: rgba(230, 232, 234, 0.15) !important;
+    color: var(--dark-text) !important;
+}
+
+/* ---------- Panel flotante de Tareas (index.html) ---------- */
+.todo-dialog {
+    background-color: rgba(28, 32, 35, 0.85) !important;
+}
+
+.todo-header {
+    background-color: rgba(34, 38, 42, 0.9) !important;
+    border-bottom: 1px solid var(--dark-border) !important;
+}
+
+.todo-header h3 {
+    color: var(--dark-text) !important;
+}
+
+.todo-footer {
+    background-color: rgba(28, 32, 35, 0.9) !important;
+    border-top: 1px solid var(--dark-border) !important;
+}
+
+#new-task-input {
+    background-color: var(--dark-surface) !important;
+    color: var(--dark-text) !important;
+}
+
+.todo-input-container {
+    border: 1px solid var(--dark-border) !important;
+    background-color: var(--dark-surface) !important;
+}
+
+.task-item {
+    border-bottom: 1px solid var(--dark-border) !important;
+}
+
+.task-title,
+.task-description {
+    background-color: var(--dark-surface) !important;
+    color: var(--dark-text) !important;
+    border: 1px solid var(--dark-border) !important;
+}
+
+.task-title:focus,
+.task-description:focus {
+    background-color: var(--dark-surface-2) !important;
+}
+
+.task-item.completed .task-title {
+    color: var(--dark-text-muted) !important;
+}
+
+.empty-state-message {
+    color: var(--dark-text-muted) !important;
+}
+
+.filter-btn {
+    background-color: var(--dark-surface-2) !important;
+    color: var(--dark-text) !important;
+}
+
+.filter-btn:hover {
+    background-color: var(--dark-surface-3) !important;
+}
+
+.filter-btn.active {
+    background-color: var(--color-primary) !important;
+    color: #ffffff !important;
+}
+
+.download-btn {
+    background-color: var(--dark-surface-2) !important;
+    color: var(--dark-text) !important;
+}
+
+.download-btn:hover {
+    background-color: var(--dark-surface-3) !important;
+}
+
+.task-item.in-attention {
+    background-color: #3a2f10 !important;
+}
+
+.task-item.attended {
+    background-color: #1c3320 !important;
+}
+
+/* ---------- Página Lista de Tareas (fondo propio + topbar) ---------- */
+.tareas-topbar {
+    background-color: #101214 !important;
+    border-bottom: 1px solid var(--dark-border);
+}
+
+.todo-page-panel {
+    background-color: var(--dark-surface) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+.todo-page-panel .todo-header,
+.todo-page-panel .todo-footer {
+    background-color: var(--dark-surface) !important;
+}
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar-track {
+    background: var(--dark-bg-2) !important;
+}
+
+.todo-content::-webkit-scrollbar-thumb {
+    background-color: var(--dark-surface-3) !important;
+}

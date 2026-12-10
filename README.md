@@ -1,27 +1,63 @@
-# Plantillas de Activaciones
+<div align="center">
 
-Aplicación web con plantillas y herramientas de apoyo para la gestión de activaciones y casos técnicos.
+# ⚡ Plantillas de Activaciones
 
-## Secciones
+**Las plantillas y herramientas que necesitas, en un solo lugar.**
 
-- **Activaciones:** plantillas para instalaciones, cambios de plan y equipo, repetidores, traslados y otras gestiones; incluye generador de códigos y conversor de MAC.
-- **Rechazos: Motivo Técnico:** plantillas para registrar motivos técnicos.
-- **Derivación PEXT - HFC:** plantillas para incidencias de red HFC.
-- **Derivación PEXT - FTTH:** plantillas para incidencias de fibra óptica.
-- **Modelos de MTA - ONT:** consulta de modelos de equipos.
+Una aplicación web para apoyar la gestión de activaciones, rechazos técnicos y derivaciones PEXT.
 
-La plantilla de cambio de equipo permite registrar los equipos a retirar e instalar, el código de autorización, el estado y la persona que realiza la gestión.
+`HTML` · `CSS` · `JavaScript`
 
-## Uso
+</div>
 
-Abre `index.html` en un navegador y utiliza el menú para acceder a las plantillas. Puedes ingresar tus datos o acceder sin credenciales. Las opciones disponibles incluyen copiar plantillas y herramientas auxiliares.
+---
 
-## Tecnologías
+## 🧭 Explora las secciones
 
-HTML, CSS y JavaScript; algunas funciones utilizan almacenamiento local del navegador.
+| Sección | ¿Qué encontrarás? |
+| --- | --- |
+| ⚡ **Activaciones** | Plantillas para instalaciones, cambios de plan y equipo, repetidores, traslados y otras gestiones. También incluye un generador de códigos y un conversor de MAC. |
+| 🛠️ **Rechazos: Motivo Técnico** | Plantillas para registrar los distintos motivos técnicos. |
+| 📡 **Derivación PEXT - HFC** | Plantillas para gestionar incidencias de red HFC. |
+| 🔌 **Derivación PEXT - FTTH** | Plantillas para gestionar incidencias de fibra óptica. |
+| 📚 **Modelos de MTA - ONT** | Consulta de modelos de equipos. |
 
-## Créditos
+## 🔄 Cambio de equipo
 
-Proyecto original desarrollado por **Paolo Crisóstomo**. Modificado y adaptado por **Lima-css**, incluyendo la organización de las opciones de la página y la plantilla de cambio de equipo.
+La plantilla reúne los datos principales de la gestión:
 
-Consulta [LICENSE](LICENSE) para conocer los términos de licencia.
+```text
+MESA MULTISKILL HITSS - CAMBIO DE EQUIPO
+EQUIPOS RETIRAR:
+EQUIPOS INSTALAR:
+
+CODIGO DE AUT.:
+ESTADO: ACTIVADO
+REALIZADO POR:
+```
+
+## 🚀 Primeros pasos
+
+1. Abre `index.html` en tu navegador.
+2. Ingresa tus datos o selecciona el acceso sin credenciales.
+3. Elige una sección en el menú y busca la plantilla que necesitas.
+4. Utiliza las opciones de copia y las herramientas auxiliares según tu gestión.
+
+## 🧰 Tecnologías
+
+- **HTML** para la estructura de la página.
+- **CSS** para la presentación y los estilos.
+- **JavaScript** para las funciones interactivas.
+- **Almacenamiento local del navegador** para algunas funciones.
+
+## 👥 Créditos
+
+Desarrollado originalmente por **Paolo Crisóstomo**. Modificado y adaptado por [**Lima-css**](https://github.com/Lima-css), incluyendo la organización de las opciones de la página y la plantilla de cambio de equipo.
+
+## 📄 Licencia
+
+Consulta [LICENSE](LICENSE) para conocer los términos de uso.
+
+---
+
+<div align="center">✨ Una herramienta para tener tus plantillas a mano. ✨</div>

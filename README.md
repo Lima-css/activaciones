@@ -38,7 +38,7 @@ Una aplicación web para apoyar la gestión de activaciones, rechazos técnicos 
 
 ## 👥 Créditos
 
-Desarrollado originalmente por **Paolo Crisóstomo**. Modificado y adaptado por [**Lima-css**](https://github.com/Lima-css), incluyendo la organización de las opciones de la página y la plantilla de cambio de equipo.
+Desarrollado originalmente por **Paolo Crisóstomo**. Modificado y adaptado por [**Lima-css**](https://github.com/Lima-css), incluyendo la organización de las opciones de la página.
 
 ## 📄 Licencia
 

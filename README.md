@@ -22,20 +22,6 @@ Una aplicación web para apoyar la gestión de activaciones, rechazos técnicos 
 | 🔌 **Derivación PEXT - FTTH** | Plantillas para gestionar incidencias de fibra óptica. |
 | 📚 **Modelos de MTA - ONT** | Consulta de modelos de equipos. |
 
-## 🔄 Cambio de equipo
-
-La plantilla reúne los datos principales de la gestión:
-
-```text
-MESA MULTISKILL HITSS - CAMBIO DE EQUIPO
-EQUIPOS RETIRAR:
-EQUIPOS INSTALAR:
-
-CODIGO DE AUT.:
-ESTADO: ACTIVADO
-REALIZADO POR:
-```
-
 ## 🚀 Primeros pasos
 
 1. Abre `index.html` en tu navegador.

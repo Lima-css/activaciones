@@ -1,0 +1,53 @@
+/* Tematica de Año Nuevo: solo estilos visuales, no altera la funcionalidad. */
+
+.banner-ano-nuevo {
+    margin: 16px 0;
+    padding: 16px 20px;
+    border-radius: 12px;
+    text-align: center;
+    color: #FFD700;
+    background: linear-gradient(135deg, #0b1d4d 0%, #1b2a6b 50%, #3a1c71 100%);
+    box-shadow: 0 6px 18px rgba(11, 29, 77, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-ano-nuevo h2 {
+    margin: 0 0 6px;
+    color: #FFD700;
+    font-size: 1.5rem;
+}
+
+.banner-ano-nuevo p {
+    margin: 0;
+    color: #ffffff;
+}
+
+.banner-ano-nuevo .destello {
+    display: inline-block;
+    animation: destello 2s ease-in-out infinite;
+}
+
+@keyframes destello {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.2); }
+}
+
+/* Acentos dorados en títulos de secciones y plantillas */
+section h2 {
+    color: #B8860B;
+}
+
+.plantilla {
+    border-left: 4px solid #FFD700;
+}
+
+.copy-icon {
+    filter: drop-shadow(0 0 2px rgba(255, 215, 0, 0.6));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-ano-nuevo .destello {
+        animation: none;
+    }
+}

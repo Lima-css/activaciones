@@ -132,6 +132,10 @@ main aside {
     color: var(--dark-text) !important;
 }
 
+#lista-codigos {
+    color: var(--dark-text) !important;
+}
+
 .mac-resultado {
     background-color: var(--dark-surface) !important;
     color: var(--dark-text) !important;

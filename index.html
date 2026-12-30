@@ -14,7 +14,9 @@
     <link rel="stylesheet" href="./assets/css/style.css">
     <link rel="stylesheet" href="./assets/css/table-styles.css">
     <link rel="stylesheet" href="./assets/css/modals.css">
-    <link rel="stylesheet" href="./assets/css/dark-theme.css">
+    <link rel="stylesheet" id="dark-theme-css" href="./assets/css/dark-theme.css">
+    <script src="./assets/js/theme.js"></script>
+    <link rel="stylesheet" href="./assets/css/ano-nuevo.css">
 
     <title>Plantillas de Activaciones - Hitss Perú</title>
 
@@ -89,6 +91,10 @@
                         rel="noopener noreferrer">PORTAL DE FACTIBILIDAD</a>
                 </li>
 
+                <li class="header__item">
+                    <button id="btn-tema" class="header__link" type="button" title="Cambiar a modo claro"><span class="material-symbols-outlined">light_mode</span></button>
+                </li>
+
             </ul>
 
         </div>
@@ -152,70 +158,36 @@
                                 <a href="#a-gen-cod-aut" class="nav__link nav__link--inside">Generador de Cod. de
                                     Autorización</a>
                             </li>
-
                             <li class="list__inside">
                                 <a href="#mac-converter" class="nav__link nav__link--inside">Convertidor de MAC</a>
                             </li>
+
                         </ul>
 
                     </li>
 
-                    <!-- ========== Start Section ========== -->
-                    <li class="list__item list__item--click">
-                        <div class="list__button list__button--click">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
-                                fill="#ffffff">
+
+                                        <li class="list__item">
+                        <div class="list__button">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"
+                                fill="#FFFFFF">
                                 <path
-                                    d="m760-183-57 56q-11 11-27.5 11.5T647-127q-11-11-11-28t11-28l56-57-56-57q-11-11-11.5-27.5T647-353q11-11 28-11t28 11l57 56 57-56q11-11 27.5-11.5T873-353q11 11 11 28t-11 28l-56 57 56 57q11 11 11.5 27.5T873-127q-11 11-28 11t-28-11l-57-56ZM400-600q-17 0-28.5-11.5T360-640q0-17 11.5-28.5T400-680h280q17 0 28.5 11.5T720-640q0 17-11.5 28.5T680-600H400Zm0 120q-17 0-28.5-11.5T360-520q0-17 11.5-28.5T400-560h280q17 0 28.5 11.5T720-520q0 17-11.5 28.5T680-480H400ZM240-80q-50 0-85-35t-35-85v-40q0-33 23.5-56.5T200-320h40v-480q0-33 23.5-56.5T320-880h440q33 0 56.5 23.5T840-800v320q0 17-11.5 28.5T800-440q-17 0-28.5-11.5T760-480v-320H320v480h166q18 0 29.5 14t7.5 32q-2 8-2.5 17t-.5 17q0 29 7 57.5t21 54.5q9 17 1 32.5T524-80H240Z" />
+                                    d="M564-578v-76q31-10 64-14.5t68-4.5q23 0 46.5 2.5T792-663v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0 236v-76q28-9 60-14.5t72-5.5q27 0 50.5 3t45.5 8v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0-118v-76q32-10 65.5-15t66.5-5q27 0 50.5 3t45.5 8v74q-26-7-49.5-10t-46.5-3q-32 0-64.5 6T564-460Zm-48 214q43-20 88-31t92-11q37 0 73.5 4.5T840-264v-452q-35-13-71-20.5t-73-7.5q-48 0-93 11t-87 33v454Zm-36 102q-49-32-103-52t-113-20q-38 0-76 7.5T115-186q-24 10-45.5-3.5T48-229v-503q0-14 7.5-26T76-776q45-20 92-30t96-10q57 0 111.5 13.5T480-762q51-26 105-40t111-14q49 0 96 10t92 30q13 6 21 18t8 26v503q0 25-15.5 40t-32.5 7q-40-18-82.5-26t-86.5-8q-59 0-113 20t-103 52Z" />
                             </svg>
-                            <a href="#rechazos-motivo-tecnico" class="nav__link">Rechazos: Motivo Técnico</a>
-                            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%229%206%2015%2012%209%2018%22/%3E%3C/svg%3E"
-                                alt="Flecha" width="24" height="24" class="list__arrow">
-
+                            <a href="#consulta-cintillos-hfc" class="nav__link">Consulta de Cintillos - HFC</a>
                         </div>
-
-                        <ul class="list__show">
-
-                            <li class="list__inside">
-                                <a href="#rmt-red-saturada" class="nav__link nav__link--inside">Por Red Saturada</a>
-                            </li>
-
-                            <li class="list__inside">
-                                <a href="#rmt-factibilidad-tecnica" class="nav__link nav__link--inside">Por Factibilidad
-                                    Técnica</a>
-                            </li>
-
-                            <li class="list__inside">
-                                <a href="#rmt-cambio-de-plano" class="nav__link nav__link--inside">Por Cambio de
-                                    plano</a>
-                            </li>
-
-                            <li class="list__inside">
-                                <a href="#rmt-falta-de-infraestructura-de-red" class="nav__link nav__link--inside">Por
-                                    Falta
-                                    de Infraestructura de
-                                    Red</a>
-                            </li>
-
-                            <li class="list__inside">
-                                <a href="#rmt-consulta-de-cintillos-hfc" class="nav__link nav__link--inside">Por
-                                    Consulta
-                                    de Cintillos - HFC</a>
-                            </li>
-
-                            <li class="list__inside">
-                                <a href="#rmt-consulta-de-cintillos-ftth" class="nav__link nav__link--inside">Por
-                                    Consulta
-                                    de Cintillos - FTTH</a>
-                            </li>
-
-
-                        </ul>
-
                     </li>
-                    <!-- ========== End Section ========== -->
-
-                    <li class="list__item list__item--click">
+                    <li class="list__item">
+                        <div class="list__button">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"
+                                fill="#FFFFFF">
+                                <path
+                                    d="M564-578v-76q31-10 64-14.5t68-4.5q23 0 46.5 2.5T792-663v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0 236v-76q28-9 60-14.5t72-5.5q27 0 50.5 3t45.5 8v74q-30-7-53-10t-43-3q-34 0-67 6t-65 18Zm0-118v-76q32-10 65.5-15t66.5-5q27 0 50.5 3t45.5 8v74q-26-7-49.5-10t-46.5-3q-32 0-64.5 6T564-460Zm-48 214q43-20 88-31t92-11q37 0 73.5 4.5T840-264v-452q-35-13-71-20.5t-73-7.5q-48 0-93 11t-87 33v454Zm-36 102q-49-32-103-52t-113-20q-38 0-76 7.5T115-186q-24 10-45.5-3.5T48-229v-503q0-14 7.5-26T76-776q45-20 92-30t96-10q57 0 111.5 13.5T480-762q51-26 105-40t111-14q49 0 96 10t92 30q13 6 21 18t8 26v503q0 25-15.5 40t-32.5 7q-40-18-82.5-26t-86.5-8q-59 0-113 20t-103 52Z" />
+                            </svg>
+                            <a href="#consulta-cintillos-ftth" class="nav__link">Consulta de Cintillos - FTTH</a>
+                        </div>
+                    </li>
+<li class="list__item list__item--click">
                         <div class="list__button list__button--click">
 
                             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
@@ -337,7 +309,11 @@
         <aside>
             <div id="home" class="container">
                 <h1>Plantillas de Activaciones</h1>
-                <p>Plantillas y herramientas para la gestión de activaciones, rechazos técnicos y derivaciones PEXT. Adaptadas para facilitar su uso.</p>
+                <p>Plantillas y herramientas para la gestión de activaciones, consulta de cintillos y derivaciones PEXT. Adaptadas para facilitar su uso.</p>
+                <div class="banner-ano-nuevo">
+                    <h2><span class="destello">🎆</span> ¡Feliz Año Nuevo 2027! <span class="destello">🎉</span></h2>
+                    <p>Que este año llegue con buenas activaciones y cero pendientes.</p>
+                </div>
 
 
 
@@ -354,6 +330,7 @@
                                 <h3>Instalación</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - ACTIVACION</b><br>
                                         EQUIPOS ACTIVADOS:&nbsp;<br>
                                         <br>
@@ -380,6 +357,7 @@
                                 <h3>Cambio de plan</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - CAMBIO DE PLAN</b><br>
                                         <br>
                                         EQUIPOS ACTIVOS:&nbsp;<br>
@@ -406,6 +384,7 @@
                                 <h3>Cambio de equipo</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - CAMBIO DE EQUIPO</b><br>
                                         EQUIPOS RETIRAR:&nbsp;<br>
                                         <br>
@@ -430,6 +409,7 @@
                                 <h3>Repetidor Mesh</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - ACTIVACION MESH</b><br>
                                         SERIE REPETIDOR:&nbsp;<br>
                                         ESTADO:&nbsp;REGISTRADO<br>
@@ -450,6 +430,7 @@
                                 <h3>Reenvío de señal</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - REENVÍO</b><br>
                                         EQUIPOS CON REENVIO DE SEÑAL:&nbsp;<br>
                                         <br>
@@ -471,6 +452,7 @@
                                 <h3>Traslado Externo</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - TRASLADO EXTERNO</b><br>
                                         EQUIPOS ACTIVADOS:&nbsp;<br>
                                         <br>
@@ -492,6 +474,7 @@
                                 <h3>Repetidor Plume</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - ACTIVACIÓN PLUME</b><br>
                                         SERIE REPETIDOR:&nbsp;<br>
                                         MAC REPETIDOR:&nbsp;<br>
@@ -514,6 +497,7 @@
                                 <h3>Deco adicional</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - DECO ADICIONAL</b><br>
                                         EQUIPOS ACTIVADOS:&nbsp;<br>
                                         <br>
@@ -536,6 +520,7 @@
                                 <h3>Cód. Cambio de equipo</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - CODIGO AUTORIZACION</b><br>
                                         SE AUTORIZA CÓDIGO: <span id="codigo-generado"></span><br>
                                         SN/MAC A RETIRAR:&nbsp;<br>
@@ -599,134 +584,17 @@
                         </div>
 
 
+
                     </div>
             </section>
 
-            <section id="rechazos-motivo-tecnico">
+
+            <section id="consulta-cintillos-hfc">
                 <div class="container">
-                    <h2>Rechazos: Motivo Técnico</h2>
+                    <h2>Consulta de Cintillos - HFC</h2>
                     <p></p>
 
                     <div class="container__grid">
-
-                        <div class="container__grid__item">
-                            <div id="rmt-red-saturada">
-                                <h3>Por Red Saturada</h3>
-                                <div class="plantilla">
-                                    <p id="texto-plantilla">
-                                        <b>MESA MULTISKILL HITSS</b><br>
-                                        RECHAZO EN CAMPO<br>
-                                        Técnico:&nbsp;-&nbsp;DNI/<br>
-                                        Asesor:&nbsp;<span class="adp"></span><br>
-                                        Tipo de caso:&nbsp;Rechazo<br>
-                                        Tipo de actividad:&nbsp;Instalación<br>
-                                        Estado de Solicitud:&nbsp;Atendido<br>
-                                        Sub-estado de Solicitud:&nbsp;Se Rechaza SOT<br>
-                                        Motivo rechazo:&nbsp;RED SATURADA<br>
-                                        Sub-motivo rechazo:&nbsp;TAP Saturado<br>
-                                        PLANO:&nbsp;<br>
-                                        Coordenada cliente:&nbsp;<br>
-                                        Coordenada del técnico:&nbsp;<br>
-                                        Observaciones:&nbsp;PROCEDE RECHAZO se verifica con
-                                        plantilla&nbsp;TAP&nbsp;SATURADO
-                                    </p>
-                                    <div class="copiar-contenedor">
-                                        <span class="copy-icon" onclick="copiarPlantilla(this)">
-                                            <span class="material-symbols-outlined"
-                                                style="color: rgb(101, 101, 101);">content_copy</span>
-                                        </span>
-                                        <span class="copiado hidden">Copiado!</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="container__grid__item">
-                            <div id="rmt-factibilidad-tecnica">
-                                <h3>Por Factibilidad Técnica</h3>
-                                <div class="plantilla">
-                                    <p id="texto-plantilla">
-                                        <b>MESA MULTISKILL HITSS</b><br>
-                                        RECHAZO EN CAMPO<br>
-                                        Técnico:&nbsp;-&nbsp;DNI/<br>
-                                        Asesor:&nbsp;<span class="adp"></span><br>
-                                        Tipo de caso:&nbsp;Rechazo<br>
-                                        Tipo de actividad:&nbsp;Instalación<br>
-                                        Estado de Solicitud:&nbsp;Atendido<br>
-                                        Sub-estado de Solicitud:&nbsp;Se Rechaza SOT<br>
-                                        Motivo rechazo:&nbsp;FACTIBILIDAD TECNICA<br>
-                                        Sub-motivo rechazo:&nbsp;Acometida excede los 85 metros (HFC)<br>
-                                        Coordenada cliente:&nbsp;<br>
-                                        Coordenada del técnico:&nbsp;<br>
-                                        Observaciones:&nbsp;PROCEDE RECHAZO, realizar quiebre en TOA. Se valida
-                                        en&nbsp;street view&nbsp;domicilio de 6 pisos, cliente CN en piso 3 parte del
-                                        fondo, por lo cual excede acometida HFC, entrará a un proceso de revisión por un
-                                        supervisor&nbsp;de&nbsp;campo
-                                    </p>
-                                    <div class="copiar-contenedor">
-                                        <span class="copy-icon" onclick="copiarPlantilla(this)">
-                                            <span class="material-symbols-outlined"
-                                                style="color: rgb(101, 101, 101);">content_copy</span>
-                                        </span>
-                                        <span class="copiado hidden">Copiado!</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="container__grid__item">
-                            <div id="rmt-cambio-de-plano">
-                                <h3>Por Cambio de Plano</h3>
-                                <div class="plantilla">
-                                    <p id="texto-plantilla">
-                                        <b>MESA MULTISKILL HITSS</b><br>
-                                        MOTIVO:&nbsp;CAMBIO DE PLANO<br>
-                                        PLANO CORRECTO:&nbsp;<br>
-                                        COORDENADA CLIENTE:&nbsp;<br>
-                                        REALIZADO POR:&nbsp;<span class="adp"></span>
-                                    </p>
-                                    <div class="copiar-contenedor">
-                                        <span class="copy-icon" onclick="copiarPlantilla(this)">
-                                            <span class="material-symbols-outlined"
-                                                style="color: rgb(101, 101, 101);">content_copy</span>
-                                        </span>
-                                        <span class="copiado hidden">Copiado!</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="container__grid__item">
-                            <div id="rmt-falta-de-infraestructura-de-red">
-                                <h3>Por Falta de Infraestructura de Red</h3>
-                                <div class="plantilla">
-                                    <p id="texto-plantilla">
-                                        <b>MESA MULTISKILL HITSS</b><br>
-                                        RECHAZO EN CAMPO<br>
-                                        TÉCNICO:&nbsp;-&nbsp;DNI/<br>
-                                        ASESOR:&nbsp;<span class="adp"></span><br>
-                                        TIPO DE CASO:&nbsp;Rechazo<br>
-                                        TIPO DE ACTIVIDAD:&nbsp;Instalación - PostVenta<br>
-                                        ESTADO DE SOLICITUD:&nbsp;Atendido<br>
-                                        SUB-ESTADO DE SOLICITUD:&nbsp;Se Rechaza SOT<br>
-                                        MOTIVO RECHAZO:&nbsp;FALTA DE INFRAESTRUCTURA DE RED<br>
-                                        SUB-MOTIVO RECHAZO:&nbsp;No hay red HFC/FTTH en la zona/avenida<br>
-                                        COORDENADA CLIENTE:&nbsp;<br>
-                                        COORDENADA DEL TÉCNICO:&nbsp;<br>
-                                        OBSERVACIONES:&nbsp;PROCEDE RECHAZO, según coordenadas enviadas, se valida
-                                        domicilio del cliente fuera&nbsp;de&nbsp;cobertura.
-
-                                    </p>
-                                    <div class="copiar-contenedor">
-                                        <span class="copy-icon" onclick="copiarPlantilla(this)">
-                                            <span class="material-symbols-outlined"
-                                                style="color: rgb(101, 101, 101);">content_copy</span>
-                                        </span>
-                                        <span class="copiado hidden">Copiado!</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
 
                         <div class="container__grid__item">
                             <div id="rmt-consulta-de-cintillos-hfc">
@@ -749,6 +617,17 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section id="consulta-cintillos-ftth">
+                <div class="container">
+                    <h2>Consulta de Cintillos - FTTH</h2>
+                    <p></p>
+
+                    <div class="container__grid">
 
                         <div class="container__grid__item">
                             <div id="rmt-consulta-de-cintillos-ftth">
@@ -771,7 +650,6 @@
                                 </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
 
@@ -794,6 +672,7 @@
                                 <h3>Tap sin servicio</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - DERIVACIÓN PEXT</b><br>
                                         TAP SIN SERVICIO<br>
                                         ELEMENTO RELACIONADO:&nbsp;(LMSI004_CMTSSanFelipe02)<br>
@@ -829,6 +708,7 @@
                                 <h3>Enlace Lento</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - DERIVACIÓN PEXT</b><br>
                                         DEGRADACIÓN DEL SERVICIO - ENLACE LENTO<br>
                                         FLAG PEXT ALARMADO<br>
@@ -865,6 +745,7 @@
                                 <h3>Intermitencia</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - DERIVACIÓN PEXT</b><br>
                                         DEGRADACIÓN DEL SERVICIO – INTERMITENCIA<br>
                                         FLAG REINICIO ALARMADO<br>
@@ -901,6 +782,7 @@
                                 <h3>Mala Señal CATV Básico/Digital</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - DERIVACIÓN PEXT</b><br>
                                         MALA SEÑAL CATV BÁSICO/DIGITAL<br>
                                         IN BAND&nbsp;SNR:&nbsp;S.PW:&nbsp;<br>
@@ -952,6 +834,7 @@
                                 <h3>Sin servicio FTTH</h3>
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - DERIVACIÓN PEXT</b><br>
                                         SIN SERVICIO FTTH<br>
                                         FAT:&nbsp;<br>
@@ -987,6 +870,7 @@
                                 <div class="plantilla">
                                     <p id="texto-plantilla">
 
+                                        TICKET:&nbsp;<br>
                                         <b>MESA MULTISKILL HITSS - DERIVACIÓN PEXT</b><br>
                                         NIVELES FUERA DE RANGO FTTH<br>
                                         ONT:&nbsp;<br>

@@ -4,7 +4,7 @@
 
 **Las plantillas y herramientas que necesitas, en un solo lugar.**
 
-Una aplicación web para apoyar la gestión de activaciones, rechazos técnicos y derivaciones PEXT.
+Una aplicación web para apoyar la gestión de activaciones, consulta de cintillos y derivaciones PEXT.
 
 `HTML` · `CSS` · `JavaScript`
 
@@ -17,7 +17,7 @@ Una aplicación web para apoyar la gestión de activaciones, rechazos técnicos 
 | Sección | ¿Qué encontrarás? |
 | --- | --- |
 | ⚡ **Activaciones** | Plantillas para instalaciones, cambios de plan y equipo, repetidores, traslados y otras gestiones. También incluye un generador de códigos y un conversor de MAC. |
-| 🛠️ **Rechazos: Motivo Técnico** | Plantillas para registrar los distintos motivos técnicos. |
+| 🔎 **Consulta de Cintillos - HFC y FTTH** | Plantillas para consultar cintillos de red. |
 | 📡 **Derivación PEXT - HFC** | Plantillas para gestionar incidencias de red HFC. |
 | 🔌 **Derivación PEXT - FTTH** | Plantillas para gestionar incidencias de fibra óptica. |
 | 📚 **Modelos de MTA - ONT** | Consulta de modelos de equipos. |

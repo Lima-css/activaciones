@@ -1,26 +1,282 @@
-/* Tematica de Año Nuevo: solo estilos visuales, no altera la funcionalidad. */
+/* ==========================================================================
+   TEMÁTICA DE AÑO NUEVO GLOBAL (SOLO CSS)
+   - Paleta: azul noche profundo, dorado (#FFD700 / #B8860B) y blanco.
+   - Se carga después de style.css y dark-theme.css.
+   - Cubre ambos modos: html[data-tema="oscuro"] y html[data-tema="claro"].
+   - No altera tamaños de layout ni propiedades display/grid/flex estructurales.
+   ========================================================================== */
 
+/* ---------- Fondo nocturno del body y estrellas/destellos fijos ---------- */
+html[data-tema="oscuro"] body,
+html[data-tema="claro"] body,
+body {
+    isolation: isolate;
+    background: linear-gradient(160deg, #04091a 0%, #09163b 48%, #10245c 100%) !important;
+}
+
+html[data-tema="claro"] body {
+    background: linear-gradient(160deg, #081436 0%, #102357 52%, #193478 100%) !important;
+}
+
+/* Capa fija de estrellas suaves detrás de todo el contenido */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    background-image:
+        radial-gradient(2px 2px at 12% 18%, rgba(255, 215, 0, 0.75) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 28% 64%, rgba(255, 255, 255, 0.7) 50%, transparent 100%),
+        radial-gradient(2px 2px at 46% 32%, rgba(255, 215, 0, 0.6) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 67% 78%, rgba(255, 255, 255, 0.65) 50%, transparent 100%),
+        radial-gradient(2px 2px at 84% 22%, rgba(255, 215, 0, 0.75) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 91% 58%, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
+    background-size: 280px 280px;
+    opacity: 0.7;
+}
+
+body::after {
+    background-image:
+        radial-gradient(2.5px 2.5px at 18% 42%, rgba(255, 232, 130, 0.8) 45%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 39% 85%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 58% 14%, rgba(255, 215, 0, 0.7) 45%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 76% 49%, rgba(255, 255, 255, 0.6) 50%, transparent 100%),
+        radial-gradient(2px 2px at 94% 88%, rgba(255, 215, 0, 0.65) 45%, transparent 100%);
+    background-size: 360px 360px;
+    animation: cieloCentelleo 6s ease-in-out infinite;
+}
+
+@keyframes cieloCentelleo {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.85; }
+}
+
+/* ---------- Área principal (aside) y divisores de sección ---------- */
+html[data-tema="oscuro"] main aside {
+    background-color: transparent !important;
+    color: #eef2ff !important;
+}
+
+html[data-tema="claro"] main aside {
+    background-color: rgba(246, 248, 255, 0.90) !important;
+    color: #111c38 !important;
+}
+
+html[data-tema="oscuro"] .container,
+html[data-tema="oscuro"] #speech-inicio .container,
+html[data-tema="oscuro"] #activaciones .container,
+html[data-tema="oscuro"] #general-seguimiento .container,
+html[data-tema="oscuro"] #speech_val_llamada .container {
+    border-bottom: 1px solid rgba(255, 215, 0, 0.24) !important;
+}
+
+html[data-tema="claro"] .container,
+html[data-tema="claro"] #speech-inicio .container,
+html[data-tema="claro"] #activaciones .container,
+html[data-tema="claro"] #general-seguimiento .container,
+html[data-tema="claro"] #speech_val_llamada .container {
+    border-bottom: 1px solid rgba(184, 134, 11, 0.28) !important;
+}
+
+/* ---------- Header superior con acentos dorados ---------- */
+html[data-tema="oscuro"] header {
+    background: linear-gradient(90deg, rgba(6, 14, 36, 0.88), rgba(12, 26, 66, 0.88)) !important;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.4) !important;
+    box-shadow: 0 4px 18px rgba(3, 8, 26, 0.55);
+}
+
+html[data-tema="claro"] header {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.90), rgba(248, 250, 255, 0.90)) !important;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.45) !important;
+    box-shadow: 0 4px 16px rgba(11, 29, 77, 0.12);
+}
+
+.header__link,
+.header__link__red {
+    border-bottom: 2px solid transparent;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+html[data-tema="oscuro"] .header__link {
+    color: #f3f6ff !important;
+}
+
+html[data-tema="oscuro"] .header__link:hover {
+    color: #FFD700 !important;
+    border-bottom-color: #FFD700;
+}
+
+html[data-tema="claro"] .header__link {
+    color: #0b1d4d !important;
+}
+
+html[data-tema="claro"] .header__link:hover {
+    color: #855a00 !important;
+    border-bottom-color: #B8860B;
+}
+
+html[data-tema="oscuro"] .header__link__red {
+    color: #ff8a7a !important;
+}
+
+html[data-tema="oscuro"] .header__link__red:hover {
+    color: #FFD700 !important;
+    border-bottom-color: #FFD700;
+}
+
+html[data-tema="claro"] .header__link__red {
+    color: #b71c1c !important;
+}
+
+html[data-tema="claro"] .header__link__red:hover {
+    color: #855a00 !important;
+    border-bottom-color: #B8860B;
+}
+
+/* Botón de cambio de tema */
+html[data-tema="oscuro"] #btn-tema {
+    color: #FFD700 !important;
+    border-radius: 50%;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+html[data-tema="oscuro"] #btn-tema:hover {
+    background-color: rgba(255, 215, 0, 0.16);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.35);
+    border-bottom-color: transparent;
+}
+
+html[data-tema="claro"] #btn-tema {
+    color: #0b1d4d !important;
+    border-radius: 50%;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+html[data-tema="claro"] #btn-tema:hover {
+    color: #855a00 !important;
+    background-color: rgba(184, 134, 11, 0.14);
+    box-shadow: 0 0 8px rgba(184, 134, 11, 0.25);
+    border-bottom-color: transparent;
+}
+
+/* Credenciales de usuario en el header (mantiene texto blanco legible) */
+html[data-tema="oscuro"] .user-credentials,
+html[data-tema="claro"] .user-credentials,
+html[data-tema="oscuro"] .user-view,
+html[data-tema="claro"] .user-view {
+    background-color: #0b1d4d !important;
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    box-shadow: 0 2px 10px rgba(4, 10, 30, 0.3);
+}
+
+html[data-tema="oscuro"] .user-info .adp,
+html[data-tema="claro"] .user-info .adp {
+    color: #FFD700 !important;
+}
+
+/* ---------- Barra de navegación lateral (.nav) ---------- */
+html[data-tema="oscuro"] .nav,
+html[data-tema="claro"] .nav {
+    background: linear-gradient(180deg, #050d26 0%, #0b1c4a 55%, #122966 100%) !important;
+    border-right: 1px solid rgba(255, 215, 0, 0.35);
+}
+
+html[data-tema="oscuro"] .sticky-header-space {
+    background-color: rgba(6, 14, 36, 0.96) !important;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+}
+
+html[data-tema="claro"] .sticky-header-space {
+    background-color: rgba(255, 255, 255, 0.94) !important;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.4);
+}
+
+html[data-tema="oscuro"] .nav__link,
+html[data-tema="claro"] .nav__link {
+    color: #f4f6fc !important;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.list__button {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.list__button:hover {
+    background-color: rgba(255, 215, 0, 0.14) !important;
+    border-color: rgba(255, 215, 0, 0.45);
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.14);
+}
+
+.list__button:hover .nav__link {
+    color: #FFD700 !important;
+}
+
+.list__show {
+    border-left: 3px solid rgba(255, 215, 0, 0.78) !important;
+}
+
+.nav__link--inside {
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav__link--inside:hover {
+    background: rgba(255, 215, 0, 0.18) !important;
+    color: #FFD700 !important;
+    border-bottom-color: rgba(255, 215, 0, 0.55);
+}
+
+/* ---------- Banner de Año Nuevo ---------- */
 .banner-ano-nuevo {
     margin: 16px 0;
     padding: 16px 20px;
     border-radius: 12px;
     text-align: center;
     color: #FFD700;
-    background: linear-gradient(135deg, #0b1d4d 0%, #1b2a6b 50%, #3a1c71 100%);
-    box-shadow: 0 6px 18px rgba(11, 29, 77, 0.35);
+    background: linear-gradient(135deg, #06102e 0%, #10245e 52%, #1e316e 100%);
+    border: 1px solid rgba(255, 215, 0, 0.55);
+    box-shadow: 0 8px 24px rgba(5, 12, 34, 0.42), 0 0 18px rgba(255, 215, 0, 0.18);
     position: relative;
     overflow: hidden;
 }
 
+.banner-ano-nuevo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 14% 28%, rgba(255, 215, 0, 0.85) 50%, transparent 100%),
+        radial-gradient(2px 2px at 32% 76%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 54% 22%, rgba(255, 215, 0, 0.8) 50%, transparent 100%),
+        radial-gradient(2px 2px at 74% 72%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+        radial-gradient(2px 2px at 88% 30%, rgba(255, 215, 0, 0.85) 50%, transparent 100%);
+    animation: bannerBrillo 3.6s ease-in-out infinite;
+}
+
+@keyframes bannerBrillo {
+    0%, 100% { opacity: 0.45; transform: scale(1); }
+    50% { opacity: 0.95; transform: scale(1.03); }
+}
+
 .banner-ano-nuevo h2 {
     margin: 0 0 6px;
-    color: #FFD700;
+    color: #FFD700 !important;
     font-size: 1.5rem;
+    border-bottom: none !important;
+    text-shadow: 0 2px 10px rgba(255, 215, 0, 0.28);
 }
 
 .banner-ano-nuevo p {
     margin: 0;
-    color: #ffffff;
+    color: #ffffff !important;
 }
 
 .banner-ano-nuevo .destello {
@@ -33,21 +289,462 @@
     50% { opacity: 0.6; transform: scale(1.2); }
 }
 
-/* Acentos dorados en títulos de secciones y plantillas */
+/* ---------- Títulos (h1, h2, h3) con acento dorado ---------- */
+html[data-tema="oscuro"] #home h1 {
+    color: #ffffff !important;
+    text-shadow: 0 2px 14px rgba(255, 215, 0, 0.22);
+}
+
+html[data-tema="claro"] #home h1 {
+    color: #0b1d4d !important;
+    text-shadow: 0 1px 0 rgba(255, 215, 0, 0.35);
+}
+
 section h2 {
     color: #B8860B;
 }
 
+html[data-tema="oscuro"] section h2,
+html[data-tema="oscuro"] .container h2 {
+    color: #FFD700 !important;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.35);
+    padding-bottom: 6px;
+    text-shadow: 0 1px 8px rgba(255, 215, 0, 0.18);
+}
+
+html[data-tema="claro"] section h2,
+html[data-tema="claro"] .container h2 {
+    color: #855a00 !important;
+    border-bottom: 2px solid rgba(184, 134, 11, 0.42);
+    padding-bottom: 6px;
+}
+
+html[data-tema="oscuro"] section h3,
+html[data-tema="oscuro"] .container h3 {
+    color: #ffe27a !important;
+    border-left: 3px solid #FFD700;
+    padding-left: 8px;
+}
+
+html[data-tema="claro"] section h3,
+html[data-tema="claro"] .container h3 {
+    color: #0f255c !important;
+    border-left: 3px solid #B8860B;
+    padding-left: 8px;
+}
+
+/* ---------- Cajas de plantillas (.plantilla) y controles ---------- */
 .plantilla {
     border-left: 4px solid #FFD700;
 }
 
+html[data-tema="oscuro"] .plantilla,
+html[data-tema="oscuro"] [id] .plantilla {
+    background: linear-gradient(155deg, rgba(14, 27, 68, 0.94), rgba(9, 19, 49, 0.96)) !important;
+    color: #eef2ff !important;
+    border: 1px solid rgba(255, 215, 0, 0.32) !important;
+    border-left: 4px solid #FFD700 !important;
+    box-shadow: 0 6px 18px rgba(3, 8, 28, 0.45), 0 0 12px rgba(255, 215, 0, 0.08) !important;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html[data-tema="oscuro"] .plantilla:hover,
+html[data-tema="oscuro"] [id] .plantilla:hover {
+    border-color: rgba(255, 215, 0, 0.65) !important;
+    box-shadow: 0 8px 22px rgba(3, 8, 28, 0.55), 0 0 16px rgba(255, 215, 0, 0.16) !important;
+}
+
+html[data-tema="claro"] .plantilla,
+html[data-tema="claro"] [id] .plantilla {
+    background: linear-gradient(155deg, #ffffff 0%, #fcfaf2 100%) !important;
+    color: #16223d !important;
+    border: 1px solid rgba(184, 134, 11, 0.34) !important;
+    border-left: 4px solid #B8860B !important;
+    box-shadow: 0 4px 14px rgba(11, 29, 77, 0.09), 0 0 8px rgba(184, 134, 11, 0.10) !important;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html[data-tema="claro"] .plantilla:hover,
+html[data-tema="claro"] [id] .plantilla:hover {
+    border-color: rgba(184, 134, 11, 0.7) !important;
+    box-shadow: 0 6px 18px rgba(11, 29, 77, 0.14), 0 0 12px rgba(184, 134, 11, 0.18) !important;
+}
+
+html[data-tema="oscuro"] .plantilla p {
+    color: #eef2ff !important;
+}
+
+html[data-tema="claro"] .plantilla p {
+    color: #16223d !important;
+}
+
+html[data-tema="oscuro"] .plantilla .adp {
+    color: #FFD700 !important;
+}
+
+html[data-tema="claro"] .plantilla .adp {
+    color: #855a00 !important;
+}
+
+/* Plantillas dinámicas y tarjetas informativas */
+html[data-tema="oscuro"] .plantilla-dinamica .controles,
+html[data-tema="oscuro"] #descarte-cod-aut .container__grid__item {
+    background: linear-gradient(155deg, #0e1c47, #0a1536) !important;
+    border: 1px solid rgba(255, 215, 0, 0.32) !important;
+    color: #eef2ff !important;
+}
+
+html[data-tema="claro"] .plantilla-dinamica .controles,
+html[data-tema="claro"] #descarte-cod-aut .container__grid__item {
+    background: #ffffff !important;
+    border: 1px solid rgba(184, 134, 11, 0.32) !important;
+    color: #16223d !important;
+}
+
+html[data-tema="oscuro"] .plantilla-dinamica .controles select {
+    background-color: #13265c !important;
+    color: #eef2ff !important;
+    border: 1px solid rgba(255, 215, 0, 0.35) !important;
+}
+
+html[data-tema="claro"] .plantilla-dinamica .controles select {
+    background-color: #fcfaf2 !important;
+    color: #16223d !important;
+    border: 1px solid rgba(184, 134, 11, 0.4) !important;
+}
+
+/* Iconos de copiar y popover de agregar tarea */
 .copy-icon {
     filter: drop-shadow(0 0 2px rgba(255, 215, 0, 0.6));
 }
 
+html[data-tema="oscuro"] .copy-icon .material-symbols-outlined,
+html[data-tema="oscuro"] .add-task-btn {
+    color: #FFD700 !important;
+}
+
+html[data-tema="claro"] .copy-icon .material-symbols-outlined,
+html[data-tema="claro"] .add-task-btn {
+    color: #855a00 !important;
+}
+
+html[data-tema="oscuro"] .copy-icon:hover,
+html[data-tema="oscuro"] .copiar-contenedor .add-task:hover,
+html[data-tema="oscuro"] .add-task-btn:hover {
+    background-color: rgba(255, 215, 0, 0.16) !important;
+}
+
+html[data-tema="claro"] .copy-icon:hover,
+html[data-tema="claro"] .copiar-contenedor .add-task:hover,
+html[data-tema="claro"] .add-task-btn:hover {
+    background-color: rgba(184, 134, 11, 0.14) !important;
+}
+
+html[data-tema="oscuro"] .copiar-contenedor .add-task {
+    background-color: #0e1b44 !important;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+}
+
+html[data-tema="claro"] .copiar-contenedor .add-task {
+    background-color: #ffffff !important;
+    border: 1px solid rgba(184, 134, 11, 0.4);
+}
+
+html[data-tema="oscuro"] .add-task input {
+    background-color: #132559 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 215, 0, 0.45) !important;
+}
+
+html[data-tema="claro"] .add-task input {
+    background-color: #fcfaf2 !important;
+    color: #16223d !important;
+    border: 1px solid rgba(184, 134, 11, 0.45) !important;
+}
+
+html[data-tema="oscuro"] .copiado,
+html[data-tema="claro"] .copiado {
+    background-color: #0b1d4d !important;
+    color: #FFD700 !important;
+    border: 1px solid rgba(255, 215, 0, 0.45);
+}
+
+/* ---------- Botones (.button) con degradado dorado y hover claro ---------- */
+html[data-tema="oscuro"] .button,
+html[data-tema="claro"] .button,
+html[data-tema="oscuro"] .log-in-button,
+html[data-tema="claro"] .log-in-button,
+html[data-tema="oscuro"] .datos #btn-guardar,
+html[data-tema="claro"] .datos #btn-guardar {
+    background: linear-gradient(135deg, #FFE066 0%, #E5B429 55%, #C99612 100%) !important;
+    color: #081333 !important;
+    border: 1px solid rgba(255, 215, 0, 0.65) !important;
+    box-shadow: 0 4px 12px rgba(184, 134, 11, 0.28);
+    transition: background 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+html[data-tema="oscuro"] .button:hover,
+html[data-tema="claro"] .button:hover,
+html[data-tema="oscuro"] .log-in-button:hover,
+html[data-tema="claro"] .log-in-button:hover,
+html[data-tema="oscuro"] .datos #btn-guardar:hover,
+html[data-tema="claro"] .datos #btn-guardar:hover {
+    background: linear-gradient(135deg, #FFF2B2 0%, #FFD64D 55%, #E8B524 100%) !important;
+    box-shadow: 0 6px 16px rgba(255, 215, 0, 0.4);
+}
+
+html[data-tema="oscuro"] .button_delete,
+html[data-tema="claro"] .button_delete {
+    background: linear-gradient(135deg, #a61b1b 0%, #cf2929 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+html[data-tema="oscuro"] .button_delete:hover,
+html[data-tema="claro"] .button_delete:hover {
+    background: linear-gradient(135deg, #c92424 0%, #e53935 100%) !important;
+    box-shadow: 0 4px 14px rgba(229, 57, 53, 0.38);
+}
+
+html[data-tema="oscuro"] .plantilla button {
+    background-color: #152960 !important;
+    color: #FFD700 !important;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+}
+
+html[data-tema="oscuro"] .plantilla button:hover {
+    background-color: #1d367a !important;
+}
+
+html[data-tema="claro"] .plantilla button {
+    background-color: #0b1d4d !important;
+    color: #FFD700 !important;
+}
+
+html[data-tema="claro"] .plantilla button:hover {
+    background-color: #163278 !important;
+}
+
+/* ---------- Generador de códigos y Convertidor de MAC ---------- */
+html[data-tema="oscuro"] #historial-codigos {
+    background-color: #0c1940 !important;
+    color: #eef2ff !important;
+    border: 1px solid rgba(255, 215, 0, 0.35) !important;
+}
+
+html[data-tema="claro"] #historial-codigos {
+    background-color: #ffffff !important;
+    color: #16223d !important;
+    border: 1px solid rgba(184, 134, 11, 0.42) !important;
+}
+
+html[data-tema="oscuro"] #lista-codigos {
+    color: #eef2ff !important;
+}
+
+html[data-tema="claro"] #lista-codigos {
+    color: #16223d !important;
+}
+
+html[data-tema="oscuro"] #mac-converter input {
+    background-color: #0e1e4c !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 215, 0, 0.4) !important;
+}
+
+html[data-tema="claro"] #mac-converter input {
+    background-color: #ffffff !important;
+    color: #16223d !important;
+    border: 1px solid rgba(184, 134, 11, 0.45) !important;
+}
+
+html[data-tema="oscuro"] #mac-converter input:focus,
+html[data-tema="claro"] #mac-converter input:focus {
+    outline: none;
+    border-color: #FFD700 !important;
+    box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.25);
+}
+
+html[data-tema="oscuro"] .mac-resultado {
+    background-color: #0c1940 !important;
+    color: #FFD700 !important;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+}
+
+html[data-tema="claro"] .mac-resultado {
+    background-color: #ffffff !important;
+    color: #0b1d4d !important;
+    border: 1px solid rgba(184, 134, 11, 0.42);
+}
+
+/* ---------- Tablas (Modelos MTA - ONT) ---------- */
+html[data-tema="oscuro"] thead,
+html[data-tema="claro"] thead,
+html[data-tema="oscuro"] .table-responsive thead th:first-child,
+html[data-tema="claro"] .table-responsive thead th:first-child {
+    background: linear-gradient(135deg, #071233 0%, #132966 100%) !important;
+    color: #FFD700 !important;
+    border-color: rgba(255, 215, 0, 0.45) !important;
+}
+
+html[data-tema="oscuro"] thead:hover,
+html[data-tema="claro"] thead:hover {
+    background: linear-gradient(135deg, #0b1b4a 0%, #193682 100%) !important;
+}
+
+html[data-tema="oscuro"] table {
+    background-color: #0b173b !important;
+    box-shadow: 0 4px 16px rgba(3, 8, 28, 0.45);
+}
+
+html[data-tema="oscuro"] tbody th,
+html[data-tema="oscuro"] tbody td {
+    border: 1px solid rgba(255, 215, 0, 0.22) !important;
+    color: #eef2ff !important;
+}
+
+html[data-tema="oscuro"] .table-responsive td:first-child {
+    background-color: #0e1d4a !important;
+}
+
+html[data-tema="oscuro"] tbody tr:hover,
+html[data-tema="oscuro"] .table-responsive tbody tr:hover td:first-child {
+    background-color: #162b66 !important;
+}
+
+html[data-tema="claro"] table {
+    background-color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(11, 29, 77, 0.1);
+}
+
+html[data-tema="claro"] tbody th,
+html[data-tema="claro"] tbody td {
+    border: 1px solid rgba(184, 134, 11, 0.24) !important;
+    color: #16223d !important;
+}
+
+html[data-tema="claro"] .table-responsive td:first-child {
+    background-color: #fffdf5 !important;
+}
+
+html[data-tema="claro"] tbody tr:hover,
+html[data-tema="claro"] .table-responsive tbody tr:hover td:first-child {
+    background-color: #fef7dc !important;
+}
+
+.tabla-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #163278, #B8860B);
+}
+
+html[data-tema="oscuro"] .tabla-container.has-scroll:not(.scroll-end)::after {
+    background: linear-gradient(to left, rgba(11, 23, 59, 0.95), transparent) !important;
+}
+
+html[data-tema="oscuro"] .tabla-container.has-scroll:not(.scroll-start)::before {
+    background: linear-gradient(to right, rgba(11, 23, 59, 0.95), transparent) !important;
+}
+
+/* ---------- Diálogos (#toast, #modal, #confirmar-cierre-sesion) ---------- */
+html[data-tema="oscuro"] #toast,
+html[data-tema="claro"] #toast,
+html[data-tema="oscuro"] .dialog-toast,
+html[data-tema="claro"] .dialog-toast {
+    background-color: rgba(8, 18, 48, 0.94) !important;
+    color: #FFD700 !important;
+    border: 1px solid rgba(255, 215, 0, 0.6) !important;
+    box-shadow: 0 6px 20px rgba(3, 8, 26, 0.45);
+}
+
+html[data-tema="oscuro"] #modal,
+html[data-tema="oscuro"] #confirmar-cierre-sesion {
+    background-color: #0b183d !important;
+    color: #eef2ff !important;
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    box-shadow: 0 12px 32px rgba(3, 8, 28, 0.65), 0 0 18px rgba(255, 215, 0, 0.15);
+}
+
+html[data-tema="claro"] #modal,
+html[data-tema="claro"] #confirmar-cierre-sesion {
+    background-color: #ffffff !important;
+    color: #16223d !important;
+    border: 1px solid rgba(184, 134, 11, 0.45);
+    box-shadow: 0 12px 32px rgba(11, 29, 77, 0.22);
+}
+
+html[data-tema="oscuro"] .datos h2 {
+    color: #FFD700 !important;
+}
+
+html[data-tema="claro"] .datos h2 {
+    color: #855a00 !important;
+}
+
+html[data-tema="oscuro"] .datos label {
+    color: #e6ecff !important;
+}
+
+html[data-tema="oscuro"] .datos input {
+    background-color: #112254 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 215, 0, 0.4) !important;
+}
+
+html[data-tema="claro"] .datos input {
+    background-color: #fcfaf2 !important;
+    color: #16223d !important;
+    border: 1px solid rgba(184, 134, 11, 0.45) !important;
+}
+
+html[data-tema="oscuro"] .datos #btn-sin-credenciales {
+    background-color: #162b66 !important;
+    color: #eef2ff !important;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+html[data-tema="claro"] .datos #btn-sin-credenciales {
+    background-color: #eef2fc !important;
+    color: #0b1d4d !important;
+    border: 1px solid rgba(184, 134, 11, 0.35);
+}
+
+/* Panel flotante de notas/tareas (si está activo) */
+html[data-tema="oscuro"] .floating-btn,
+html[data-tema="claro"] .floating-btn {
+    background: linear-gradient(135deg, #FFE066 0%, #C99612 100%) !important;
+    color: #081333 !important;
+    border: 1px solid rgba(255, 215, 0, 0.7);
+}
+
+html[data-tema="oscuro"] .todo-dialog {
+    background-color: rgba(9, 19, 49, 0.9) !important;
+    border: 1px solid rgba(255, 215, 0, 0.35);
+}
+
+html[data-tema="oscuro"] .todo-header,
+html[data-tema="oscuro"] .todo-footer {
+    background-color: rgba(12, 25, 64, 0.92) !important;
+    border-color: rgba(255, 215, 0, 0.3) !important;
+}
+
+/* ---------- Scrollbars con tono azul noche y dorado ---------- */
+main aside::-webkit-scrollbar-thumb {
+    background-color: rgba(184, 134, 11, 0.55) !important;
+}
+
+.nav_scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 215, 0, 0.45) !important;
+}
+
+html[data-tema="oscuro"] ::-webkit-scrollbar-track {
+    background: #071029 !important;
+}
+
+/* ---------- Accesibilidad: respetar reducción de movimiento ---------- */
 @media (prefers-reduced-motion: reduce) {
+    body::after,
+    .banner-ano-nuevo::before,
     .banner-ano-nuevo .destello {
-        animation: none;
+        animation: none !important;
     }
 }

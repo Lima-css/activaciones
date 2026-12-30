@@ -748,3 +748,222 @@ html[data-tema="oscuro"] ::-webkit-scrollbar-track {
         animation: none !important;
     }
 }
+
+/* ---------- Efectos adicionales ---------- */
+
+/* Canvas de fuegos artificiales (lo crea assets/js/ano-nuevo.js) */
+.fuegos-artificiales {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Cuenta regresiva en el banner */
+#contador-ano-nuevo {
+    display: inline-block;
+    margin-top: 6px;
+    font-weight: 700;
+    color: #FFD700;
+    letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Brillo dorado animado en el título del banner */
+.banner-ano-nuevo h2 {
+    background: linear-gradient(90deg, #B8860B, #FFD700, #fff3b0, #FFD700, #B8860B);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: brilloDorado 3s linear infinite;
+}
+
+@keyframes brilloDorado {
+    to { background-position: 200% center; }
+}
+
+/* Sombra dorada en títulos de sección (modo oscuro) */
+html[data-tema="oscuro"] section h2 {
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.35);
+}
+
+/* Tarjetas de plantillas: borde dorado y elevación al pasar el cursor */
+.plantilla {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plantilla:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 215, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-ano-nuevo h2 {
+        animation: none;
+        -webkit-text-fill-color: #FFD700;
+    }
+    .plantilla,
+    .plantilla:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
+/* ---------- Bloque de movimiento CSS: Año Nuevo 2027 ---------- */
+
+@keyframes entradaBanner {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes entradaItem {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulsoDorado {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(255, 215, 0, 0.28);
+    }
+    50% {
+        box-shadow: 0 0 18px rgba(255, 215, 0, 0.65);
+    }
+}
+
+@keyframes flotadoLento {
+    0%, 100% {
+        transform: translateY(-6px);
+    }
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+@keyframes bordeDegradadoGiro {
+    0% {
+        background-position: 0 0, 0% 50%;
+    }
+    50% {
+        background-position: 0 0, 100% 50%;
+    }
+    100% {
+        background-position: 0 0, 0% 50%;
+    }
+}
+
+/* 1) Entrada de banner y aparición escalonada de tarjetas */
+.banner-ano-nuevo {
+    animation: entradaBanner 0.7s ease-out both;
+}
+
+.container__grid__item {
+    animation: entradaItem 0.55s ease-out both;
+}
+
+.container__grid__item:nth-child(1) { animation-delay: 0.05s; }
+.container__grid__item:nth-child(2) { animation-delay: 0.10s; }
+.container__grid__item:nth-child(3) { animation-delay: 0.15s; }
+.container__grid__item:nth-child(4) { animation-delay: 0.20s; }
+.container__grid__item:nth-child(5) { animation-delay: 0.25s; }
+.container__grid__item:nth-child(6) { animation-delay: 0.30s; }
+.container__grid__item:nth-child(7) { animation-delay: 0.35s; }
+.container__grid__item:nth-child(8) { animation-delay: 0.40s; }
+.container__grid__item:nth-child(9) { animation-delay: 0.45s; }
+.container__grid__item:nth-child(10) { animation-delay: 0.50s; }
+.container__grid__item:nth-child(11) { animation-delay: 0.55s; }
+.container__grid__item:nth-child(12) { animation-delay: 0.60s; }
+
+/* 2) Revelado al hacer scroll (.motion-ready / .motion-visible) */
+.motion-ready .plantilla,
+.motion-ready section {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.motion-ready .plantilla.motion-visible,
+.motion-ready section.motion-visible,
+.motion-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.motion-ready .plantilla.motion-visible:hover {
+    transform: translateY(-2px);
+}
+
+/* 3) Pulso suave dorado al hover */
+#btn-tema:hover,
+.header__link:hover {
+    animation: pulsoDorado 1.6s ease-in-out infinite;
+}
+
+/* 4) Flotado lento en el título del banner (conservando brilloDorado) */
+.banner-ano-nuevo h2 {
+    animation: brilloDorado 3s linear infinite, flotadoLento 6s ease-in-out infinite;
+}
+
+/* 5) Borde degradado girando en .plantilla al hover */
+html[data-tema="oscuro"] .plantilla:hover,
+html[data-tema="oscuro"] [id] .plantilla:hover {
+    border-color: transparent !important;
+    background-image:
+        linear-gradient(155deg, rgba(14, 27, 68, 0.96), rgba(9, 19, 49, 0.98)),
+        linear-gradient(120deg, #B8860B, #FFD700, #fff3b0, #FFD700, #B8860B) !important;
+    background-origin: border-box !important;
+    background-clip: padding-box, border-box !important;
+    background-size: 100% 100%, 240% 240% !important;
+    animation: bordeDegradadoGiro 3s linear infinite;
+}
+
+html[data-tema="claro"] .plantilla:hover,
+html[data-tema="claro"] [id] .plantilla:hover {
+    border-color: transparent !important;
+    background-image:
+        linear-gradient(155deg, #ffffff 0%, #fcfaf2 100%),
+        linear-gradient(120deg, #855a00, #FFD700, #fff3b0, #B8860B, #855a00) !important;
+    background-origin: border-box !important;
+    background-clip: padding-box, border-box !important;
+    background-size: 100% 100%, 240% 240% !important;
+    animation: bordeDegradadoGiro 3s linear infinite;
+}
+
+/* 6) Desactivar movimiento nuevo con prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .banner-ano-nuevo,
+    .banner-ano-nuevo h2,
+    .container__grid__item,
+    .motion-ready .plantilla,
+    .motion-ready section,
+    .motion-ready .plantilla.motion-visible,
+    .motion-ready section.motion-visible,
+    .motion-visible,
+    #btn-tema:hover,
+    .header__link:hover,
+    html[data-tema="oscuro"] .plantilla:hover,
+    html[data-tema="oscuro"] [id] .plantilla:hover,
+    html[data-tema="claro"] .plantilla:hover,
+    html[data-tema="claro"] [id] .plantilla:hover {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+

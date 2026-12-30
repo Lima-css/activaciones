@@ -310,3 +310,45 @@ tbody tr:hover {
 .todo-content::-webkit-scrollbar-thumb {
     background-color: var(--dark-surface-3) !important;
 }
+
+/* =========================================================
+   CORRECCIÓN: superficies gris claro en modo oscuro.
+   Las reglas de style.css con IDs (#activaciones .plantilla, etc.)
+   tienen más especificidad que [id] .plantilla, por eso se fuerzan aquí.
+   ========================================================= */
+html body .plantilla,
+html body [id] .plantilla,
+html body section[id] .plantilla,
+html body #speech-inicio .plantilla,
+html body #activaciones .plantilla,
+html body #validaciones .plantilla,
+html body #general-seguimiento .plantilla,
+html body #rechazos-mesa-campo .plantilla,
+html body #cierre-manto-mesa .plantilla,
+html body #cierre-manto-campo .plantilla,
+html body #derivacion-pext-hfc .plantilla,
+html body #derivacion-pext-ftth .plantilla,
+html body .plantilla-dinamica .plantilla,
+html body .codigo-generado,
+html body .codigos-aut,
+html body .container__grid__item,
+html body .tabla-container,
+html body .table-responsive th,
+html body .table-responsive th:first-child,
+html body .table-responsive td:first-child,
+html body .plantilla-dinamica .controles select,
+html body .copiar-contenedor .add-task {
+    background-color: var(--dark-surface) !important;
+    color: var(--dark-text) !important;
+    border-color: var(--dark-border) !important;
+}
+
+html body .plantilla p,
+html body .plantilla-dinamica .controles label {
+    color: var(--dark-text) !important;
+}
+
+html body .plantilla button,
+html body .copy-icon {
+    background-color: transparent !important;
+}
